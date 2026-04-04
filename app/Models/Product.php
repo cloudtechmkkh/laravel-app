@@ -1,0 +1,57 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Product extends Model
+{
+    protected $fillable = [
+        'name',
+        'shop_id',
+        'information',
+        'price',
+        'is_selling',
+        'sort_order',
+        'secondary_category_id',
+        'image1',
+        'image2',
+        'image3',
+        'image4',
+    ];
+
+    public function shop()
+    {
+        return $this->belongsTo(Shop::class);
+    }
+
+    public function category()
+    {
+        return $this->belongsTo(SecondaryCategory::class, 'secondary_category_id');
+    }
+
+    public function ImageFirst()
+    {
+        return $this->belongsTo(Image::class, 'image1');
+    }
+
+    public function ImageSecond()
+    {
+        return $this->belongsTo(Image::class, 'image2');
+    }
+
+    public function ImageThird()
+    {
+        return $this->belongsTo(Image::class, 'image3');
+    }
+
+    public function ImageFourth()
+    {
+        return $this->belongsTo(Image::class, 'image4');
+    }
+
+    public function stock()
+    {
+        return $this->hasMany(Stock::class);
+    }
+}
