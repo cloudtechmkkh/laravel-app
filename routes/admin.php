@@ -10,8 +10,22 @@ use App\Http\Controllers\Admin\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Admin\Auth\RegisteredUserController;
 use App\Http\Controllers\Admin\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\OwnerController;
 
-Route::middleware('guest')->group(function () {
+Route::resource('owners', OwnerController::class)->middleware('auth:admin');
+
+Route::get('/dashboard', function () {
+    return view('admin.dashboard');
+})->middleware('auth:admin')->name('dashboard');
+
+Route::prefix('expired-owners')
+->middleware('auth:admin')
+->group(function (){
+    Route::get('/', [OwnerController::class, 'expiredOwnersIndex'])->name('expired-owners.index');
+    Route::post('destroy/{owner}', [OwnerController::class, 'expiredOwnersDestroy'])->name('expired-owners.destroy');
+});
+
+Route::middleware('guest:admin')->group(function () {
     Route::get('register', [RegisteredUserController::class, 'create'])
         ->name('register');
 
