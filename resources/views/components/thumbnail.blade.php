@@ -1,16 +1,16 @@
-@props([
-    'filename' => null,
-    'type' => 'shops',
-])
-
 @php
-    $path = $type === 'products' ? 'storage/products/' : 'storage/shops/';
-    $trimmedFilename = trim((string) $filename);
-    $src = $trimmedFilename === ''
-        ? asset('images/no_image.jpg')
-        : asset($path . $trimmedFilename);
+    if ($type === 'shops') {
+        $path = 'storage/shops/';
+    }
+    if ($type === 'products') {
+        $path = 'storage/products/';
+    }
 @endphp
 
 <div>
-    <img src="{{ $src }}" alt="thumbnail" onerror="this.onerror=null;this.src='{{ asset('images/no_image.jpg') }}';">
+    @if (empty($filename))
+        <img src="{{ asset('images/no_image.jpg') }}" alt="">
+    @else
+        <img src="{{ asset($path . $filename) }}" alt="">
+    @endif
 </div>

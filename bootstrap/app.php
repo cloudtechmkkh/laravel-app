@@ -36,7 +36,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return route('admin.dashboard');
             }
 
-            return route('dashboard');
+            return route('items.index');
         });
     })
     ->withExceptions(function (Exceptions $exceptions): void {

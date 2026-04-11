@@ -18,37 +18,37 @@ class OwnerSeeder extends Seeder
             [
                 [
                     'name' => 'test1',
-                    'email' => 'test1@example.com',
+                    'email' => 'test1@test.com',
                     'password' => Hash::make('password123'),
                     'created_at' => now(),
                 ],
                 [
                     'name' => 'test2',
-                    'email' => 'test2@example.com',
+                    'email' => 'test2@test.com',
                     'password' => Hash::make('password123'),
                     'created_at' => now(),
                 ],
                 [
                     'name' => 'test3',
-                    'email' => 'test3@example.com',
+                    'email' => 'test3@test.com',
                     'password' => Hash::make('password123'),
                     'created_at' => now(),
                 ],
                 [
                     'name' => 'test4',
-                    'email' => 'test4@example.com',
+                    'email' => 'test4@test.com',
                     'password' => Hash::make('password123'),
                     'created_at' => now(),
                 ],
                 [
                     'name' => 'test5',
-                    'email' => 'test5@example.com',
+                    'email' => 'test5@test.com',
                     'password' => Hash::make('password123'),
                     'created_at' => now(),
                 ],
                 [
                     'name' => 'test6',
-                    'email' => 'test6@example.com',
+                    'email' => 'test6@test.com',
                     'password' => Hash::make('password123'),
                     'created_at' => now(),
                 ],
