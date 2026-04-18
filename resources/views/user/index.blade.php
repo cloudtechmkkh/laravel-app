@@ -3,6 +3,54 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             ホーム
         </h2>
+
+        <form action="" method="get">
+            <div class="flex justify-around">
+                <div class="flex items-center">
+                    <select name="category" id="" class="mr-2">
+                        <option value="0" @if (\Request::get('category') == 0) selected @endif>全て</option>
+                        @foreach ($categories as $category)
+                            <optgroup label="{{ $category->name }}">
+                                @foreach ($category->secondary as $secondary)
+                                    <option value="{{ $secondary->id }}"
+                                        @if (\Request::get('category') == $secondary->id) selected @endif>{{ $secondary->name }}
+                                    </option>
+                                @endforeach
+                            </optgroup>
+                        @endforeach
+                    </select>
+                    <div class="flex items-center space-x-2">
+                        <input class="border text-gray-500 p-2" type="text" name="keyword" id="" placeholder="キーワードを入力">
+                        <button  class="flex mx-auto text-white bg-indigo-500 border-0 py-2 px-8 focus:outline-none hover:bg-indigo-600 rounded text-lg">検索する</button>
+                    </div>
+                </div>
+                <div class="flex">
+                    <div>
+                        <span class="text-sm">表示順</span><br>
+                        <select name="sort" id="sort">
+                            <option value="{{ \Constants::ORDER_LIST['recommend'] }}" @if(\Request::get('sort') === \Constants::ORDER_LIST['recommend']) selected @endif>
+                                おすすめ順</option>
+                            <option value="{{ \Constants::ORDER_LIST['higherPrice'] }}" @if(\Request::get('sort') === \Constants::ORDER_LIST['higherPrice']) selected @endif>
+                                料金の高い順</option>
+                            <option value="{{ \Constants::ORDER_LIST['lowerPrice'] }}" @if(\Request::get('sort') === \Constants::ORDER_LIST['lowerPrice']) selected @endif>
+                                料金の低い順</option>
+                            <option value="{{ \Constants::ORDER_LIST['later'] }}" @if(\Request::get('sort') === \Constants::ORDER_LIST['later']) selected @endif>
+                                新着順</option>
+                            <option value="{{ \Constants::ORDER_LIST['older'] }}" @if(\Request::get('sort') === \Constants::ORDER_LIST['older']) selected @endif>
+                                古い順</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="text-sm">表示件数</span><br>
+                        <select name="pagination" id="pagination">
+                            <option value="20" @if(\Request::get('pagination') == 20) selected @endif>20件</option>
+                            <option value="50" @if(\Request::get('pagination') == 50) selected @endif>50件</option>
+                            <option value="100" @if(\Request::get('pagination') == 100) selected @endif>100件</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </form>
     </x-slot>
 
     <div class="py-12">
@@ -16,17 +64,36 @@
                                     <div class="border rounded-md p-2 md:p-4">
                                         <x-thumbnail type="products" filename="{{ $product->image1 ?? '' }}" />
                                         <div class="mt-4">
-                                            <h3 class="text-gray-500 text-xs tracking-widest title-font mb-1">{{ $product->category_name }}</h3>
-                                            <h2 class="text-gray-900 title-font text-lg font-medium">{{ $product->name }}</h2>
-                                            <p class="mt-1">{{ number_format($product->price) }}<span class="text-sm text-gray-700">円(税込み)</span></p>
+                                            <h3 class="text-gray-500 text-xs tracking-widest title-font mb-1">
+                                                {{ $product->category_name }}</h3>
+                                            <h2 class="text-gray-900 title-font text-lg font-medium">
+                                                {{ $product->name }}</h2>
+                                            <p class="mt-1">{{ number_format($product->price) }}<span
+                                                    class="text-sm text-gray-700">円(税込み)</span></p>
                                         </div>
                                     </div>
                                 </a>
                             </div>
                         @endforeach
                     </div>
+                    {{ $products->appends([
+                        'sort' => \Request::get('sort'),
+                        'pagination' => \Request::get('pagination'),
+                    ])->links() }}
                 </div>
             </div>
         </div>
     </div>
+
+    <script>
+        const sort = document.getElementById('sort');
+        sort.addEventListener('change', () => {
+            sort.form.submit();
+        });
+
+        const pagination = document.getElementById('pagination');
+        pagination.addEventListener('change', () => {
+            pagination.form.submit();
+        });
+    </script>
 </x-app-layout>

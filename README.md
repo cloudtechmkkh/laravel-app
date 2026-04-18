@@ -1,60 +1,144 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Umarche Demo - マルチベンダーECマーケットプレイスプラットフォーム
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## プロジェクト概要
 
-## About Laravel
+**Umarche Demo** は、複数のベンダー（店舗）が商品を販売できるマーケットプレイス型のECプラットフォームです。Laravel 12を使用して構築された、エンタープライズレベルのアーキテクチャを備えた本格的なWebアプリケーションです。
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 主な特徴
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **マルチロール管理システム**
+  - 管理者（Admin）：プラットフォーム全体の管理
+  - ベンダー（Owner）：店舗運営と商品管理
+  - ユーザー（User）：買い物とカートチェックアウト
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **高度な商品管理**
+  -階層的なカテゴリシステム（主カテゴリ・副カテゴリ）
+  - 複数画像アップロード対応
+  - 在庫管理システム
+  - ソート機能
 
-## Learning Laravel
+- **決済機能**
+  - Stripe統合による安全な決済処理
+  - ショッピングカート機能
+  - チェックアウト完了/キャンセル処理
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **画像管理**
+  - Intervention Image を使用した画像処理
+  - 複数形式への自動変換
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 技術スタック
 
-## Laravel Sponsors
+### バックエンド
+- **PHP 8.2+**
+- **Laravel 12** - モダンなPHPフレームワーク
+- **MySQL** - データベース
+- **Stripe SDK** - 決済処理
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### フロントエンド
+- **Blade Templates** - Laravelテンプレートエンジン
+- **Tailwind CSS** - スタイリング
+- **Vite** - ビルドツール
 
-### Premium Partners
+### 開発ツール
+- **Laravel Sail** - Docker開発環境
+- **Pest** - テストフレームワーク
+- **Laravel Debugbar** - デバッグツール
+- **Laravel Pint** - コードフォーマッター
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## データベース設計
 
-## Contributing
+複雑なリレーショナルデータベース構造：
+- **Users** - ユーザー（複数ガード認証対応）
+- **Admins** - 管理者情報
+- **Owners** - ベンダー情報
+- **Shops** - ベンダー店舗
+- **Products** - 商品
+- **PrimaryCategories / SecondaryCategories** - カテゴリ階層
+- **Stock** - 在庫管理
+- **Cart** - ショッピングカート
+- **Images** - 商品画像管理
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## ディレクトリ構造
 
-## Code of Conduct
+```
+app/
+├── Constants/          # アプリケーション定数
+├── Http/
+│   ├── Controllers/
+│   │   ├── Admin/      # 管理者ルート用コントローラ
+│   │   ├── Owner/      # ベンダールート用コントローラ
+│   │   └── User/       # ユーザーコントローラ
+│   ├── Middleware/     # ミドルウェア
+│   └── Requests/       # フォームリクエスト検証
+├── Models/             # Eloquentモデル
+├── Services/           # ビジネスロジック
+└── View/
+    └── Components/     # Bladeコンポーネント
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+routes/
+├── web.php            # ユーザーロート
+├── admin.php          # 管理者ロート
+├── owner.php          # ベンダーロート
+└── auth.php           # 認証ロート
+```
 
-## Security Vulnerabilities
+## 実装された高度な機能
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. マルチガード認証
+複数の認証ガード（users, admins, owners）による役割ベースのアクセス制御
 
-## License
+### 2. 複雑なデータリレーション
+Eloquentを活用した深いモデル関連付け
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# laravel-app
+### 3. エラーハンドリング
+ユーザーフレンドリーなバリデーションエラー処理
+
+### 4. パフォーマンス最適化
+クエリ最適化とデータべースインデックス
+
+## セットアップ手順
+
+### 1. 環境構築
+```bash
+composer install
+npm install
+```
+
+### 2. Laravelの初期化
+```bash
+composer run setup
+```
+
+### 3. 開発サーバーの起動
+```bash
+./vendor/bin/sail up -d
+./vendor/bin/sail npm run dev
+```
+
+### 4. テストの実行
+```bash
+./vendor/bin/sail pest
+```
+
+## ポートフォリオとしての学習ポイント
+
+このプロジェクトは以下のスキルを実証しています：
+
+✅ **エンタープライズアーキテクチャ**: マルチロール・マルチテナント設計
+✅ **データベース設計**: 複雑なリレーショナルモデルの構築
+✅ **Laravelベストプラクティス**: Eloquent ORM、ルーティング、ミドルウェア
+✅ **認証・認可**: 複数ガード認証システムの実装
+✅ **外部API統合**: Stripe決済処理の組み込み
+✅ **ファイル操作**: 画像アップロードと処理
+✅ **テスト駆動開発**: Pestツールの活用
+✅ **Docker開発環境**: 環境統一とセットアップ自動化
+
+## ライセンス
+
+MIT License
+
+---
+
+**開発者**: [あなたの名前]  
+**開発期間**: 2026年3月〜  
+**バージョン**: 1.0.0
